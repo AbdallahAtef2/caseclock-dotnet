@@ -1,0 +1,7 @@
+**/bin/
+**/obj/
+**/caseclock.db*
+**/*.sqlite*
+**/TestResults/
+.vscode/
+.DS_Store

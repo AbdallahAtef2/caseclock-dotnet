@@ -1,0 +1,24 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore tests/CaseClock.Specs --locked-mode
+      - run: dotnet run --project tests/CaseClock.Specs --configuration Release --no-restore
+      - name: Check the live API
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CASECLOCK_DB="${RUNNER_TEMP}/caseclock-ci.db"
+          dotnet run --project src/CaseClock --configuration Release --no-build --urls http://127.0.0.1:5073 > "${RUNNER_TEMP}/caseclock.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail --silent --show-error http://127.0.0.1:5073/api/health
+          python tests/http_smoke.py

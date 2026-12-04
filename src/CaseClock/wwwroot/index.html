@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d2f"><title>CaseClock | SLA operations desk</title>
+<link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="top-inner">
+  <div class="wordmark"><span class="mark" aria-hidden="true">◴</span><span>CaseClock<small>SUPPORT OPERATIONS</small></span></div>
+  <div class="top-right"><span class="badge"><i></i> DEMO WORKSPACE</span><span class="initial" aria-label="Tier 2 workspace">T2</span></div>
+</div></header>
+<main id="main">
+  <section class="intro" aria-labelledby="title">
+    <div><p class="eyebrow"><span></span> ESCALATION WORKSPACE</p><h1 id="title">Tier 2 operations desk</h1><p class="intro-desc">Triage escalations and track only the business hours that count.</p></div>
+    <div class="calendar"><b><span aria-hidden="true">▦</span> Business-hours policy</b><span id="policy">Mon–Fri, 09:00–17:00 · New York</span></div>
+  </section>
+  <section class="stats" aria-label="Queue overview">
+    <article><div><p>Active cases</p><b id="active">—</b></div><span class="stat-icon indigo" aria-hidden="true">▤</span></article>
+    <article><div><p>Clock paused</p><b id="paused">—</b></div><span class="stat-icon amber" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="2.5" height="10" rx="1"/><rect x="9.5" y="3" width="2.5" height="10" rx="1"/></svg></span></article>
+    <article><div><p>SLA breached</p><b id="breached">—</b></div><span class="stat-icon coral" aria-hidden="true">!</span></article>
+    <article><div><p>Resolved</p><b id="resolved">—</b></div><span class="stat-icon mint" aria-hidden="true">✓</span></article>
+  </section>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div class="desk">
+    <section class="queue panel" aria-labelledby="queue-title">
+      <header class="panel-head"><p class="eyebrow">01 / TRIAGE</p><h2 id="queue-title">Escalation queue</h2></header>
+      <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search cases</span><input id="search" type="search" autocomplete="off" placeholder="Search cases or queues"></label>
+      <div id="filters" class="filters" aria-label="Filter by workflow status"></div>
+      <div id="cases" class="case-list" aria-busy="true"><p class="empty">Loading cases…</p></div>
+      <p class="queue-foot">Fictional training cases <span>•</span> No external services</p>
+    </section>
+    <section id="detail" class="panel detail" aria-label="Selected case" aria-busy="true"><p class="empty">Loading case details…</p></section>
+  </div>
+</main>
+<footer class="site-footer"><span>CASE<span class="footer-dim">CLOCK</span> / OPERATIONS LAB</span><span>All case data is fictional. Demo only.</span></footer>
+</body></html>
